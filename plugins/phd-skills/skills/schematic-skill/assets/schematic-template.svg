@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1600"
+     height="900"
+     viewBox="0 0 1600 900"
+     role="img"
+     aria-labelledby="schematic-title schematic-desc">
+  <title id="schematic-title">Replace with a concise scientific subject</title>
+  <desc id="schematic-desc">Replace with one sentence describing the scientific relationship shown.</desc>
+
+  <defs>
+    <style>
+      :root {
+        --canvas: #FFFFFF;
+        --ink: #252A2E;
+        --secondary: #626D73;
+        --structure: #B8C0C5;
+        --fill: #EEF1F2;
+        --accent: #4C78A8;
+        --accent-fill: #DDE8F0;
+      }
+
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: var(--ink);
+      }
+
+      .label { font-size: 24px; font-weight: 400; }
+      .label-strong { font-size: 28px; font-weight: 600; }
+      .annotation { font-size: 20px; fill: var(--secondary); }
+      .panel-letter { font-size: 36px; font-weight: 700; }
+      .outline {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .secondary-line {
+        fill: none;
+        stroke: var(--secondary);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .boundary {
+        fill: none;
+        stroke: var(--structure);
+        stroke-width: 2;
+        stroke-dasharray: 10 8;
+      }
+      .leader {
+        fill: none;
+        stroke: var(--secondary);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .flow {
+        fill: none;
+        stroke: var(--ink);
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow-ink);
+      }
+      .flow-secondary {
+        fill: none;
+        stroke: var(--secondary);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow-secondary);
+      }
+      .flow-accent {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow-accent);
+      }
+      .accent-line {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .radiation {
+        fill: none;
+        stroke: var(--accent);
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        marker-end: url(#arrow-accent);
+      }
+      .neutral-fill { fill: var(--fill); stroke: var(--ink); stroke-width: 2.5; }
+      .accent-fill { fill: var(--accent-fill); stroke: var(--accent); stroke-width: 3; }
+      .fluid-fill { fill: var(--accent-fill); fill-opacity: 0.62; stroke: var(--secondary); stroke-width: 2; }
+      .facet-top { fill: #F6F7F7; stroke: var(--ink); stroke-width: 2.5; }
+      .facet-front { fill: var(--fill); stroke: var(--ink); stroke-width: 2.5; }
+      .facet-side { fill: #D8DEE1; stroke: var(--ink); stroke-width: 2.5; }
+    </style>
+
+    <marker id="arrow-ink" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#252A2E"/>
+    </marker>
+    <marker id="arrow-secondary" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#626D73"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#4C78A8"/>
+    </marker>
+
+    <pattern id="hatch-diagonal" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <rect width="16" height="16" fill="#EEF1F2"/>
+      <line x1="0" y1="0" x2="0" y2="16" stroke="#626D73" stroke-width="2"/>
+    </pattern>
+    <pattern id="hatch-cross" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#FFFFFF"/>
+      <path d="M 0 0 L 20 20 M 20 0 L 0 20" stroke="#B8C0C5" stroke-width="2"/>
+    </pattern>
+
+    <!-- Reusable neutral material layer. Stretch with width/height on <use> only when labels remain separate. -->
+    <symbol id="primitive-layer" viewBox="0 0 240 80">
+      <rect x="1.5" y="1.5" width="237" height="77" class="neutral-fill"/>
+    </symbol>
+
+    <!-- A flat axonometric block using parallel 30-degree depth edges. -->
+    <symbol id="primitive-axonometric-block" viewBox="0 0 280 190">
+      <polygon points="20,70 180,70 260,24 100,24" class="facet-top"/>
+      <polygon points="20,70 180,70 180,166 20,166" class="facet-front"/>
+      <polygon points="180,70 260,24 260,120 180,166" class="facet-side"/>
+    </symbol>
+
+    <!-- A reusable zoom source frame; add leaders and a destination panel separately. -->
+    <symbol id="primitive-zoom-frame" viewBox="0 0 240 160">
+      <rect x="2" y="2" width="236" height="156" rx="4" class="boundary"/>
+    </symbol>
+
+    <symbol id="primitive-light-source" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="26" class="accent-fill"/>
+      <path d="M60 8 V28 M60 92 V112 M8 60 H28 M92 60 H112 M23 23 L38 38 M82 82 L97 97 M97 23 L82 38 M38 82 L23 97" class="accent-line"/>
+    </symbol>
+
+    <symbol id="primitive-detector" viewBox="0 0 160 120">
+      <rect x="12" y="12" width="136" height="96" rx="6" class="neutral-fill"/>
+      <path d="M36 82 C54 44 78 44 96 82 C108 100 124 82 132 54" class="secondary-line"/>
+    </symbol>
+
+    <symbol id="primitive-electrode" viewBox="0 0 80 260">
+      <rect x="12" y="4" width="56" height="252" fill="url(#hatch-diagonal)" stroke="#252A2E" stroke-width="2.5"/>
+    </symbol>
+
+    <symbol id="primitive-membrane" viewBox="0 0 64 260">
+      <rect x="12" y="4" width="40" height="252" fill="url(#hatch-cross)" stroke="#626D73" stroke-width="2"/>
+    </symbol>
+  </defs>
+
+  <rect width="1600" height="900" fill="#FFFFFF"/>
+
+  <!--
+    Replace this empty group with the scientific content.
+    Useful examples:
+      <use href="#primitive-axonometric-block" x="120" y="240" width="420" height="285"/>
+      <path class="flow-accent" d="M 240 560 H 640"/>
+      <path class="radiation" d="M 160 300 q 24 -24 48 0 t 48 0 t 48 0"/>
+      <polyline class="leader" points="420,260 480,220 620,220"/>
+      <text class="label" x="640" y="228">Component</text>
+    Remove every unused definition or example comment when the final SVG benefits from a smaller source.
+  -->
+  <g id="schematic-content"/>
+</svg>
