@@ -13,7 +13,8 @@ All lengths below are in points unless specified otherwise. Frame sizes are **wi
 
 | Element | Default |
 | --- | --- |
-| All figure text | 7 pt: axis labels, ticks, legends and legend titles, annotations, colorbar labels/ticks, and scientific-notation offsets |
+| All figure text | 7 pt, opaque black (`#000000`), including axis labels, ticks, legends and legend titles, annotations, panel letters, colorbar labels/ticks, and scientific-notation offsets |
+| Small sample comparisons | Blue, red, then teal. Use stronger lines, lighter marker faces and pale area fills from the [color table](references/colors.md). |
 | Font | Arial, falling back to DejaVu Sans when unavailable; keep mathematical text visually consistent |
 | Axes and frames | 0.5 pt; show left and bottom spines only on Cartesian plots |
 | Curves and mark outlines | 1 pt for major information; 0.5 pt for secondary information |
@@ -43,7 +44,7 @@ When no inside position fits without covering information, place the legend to t
 
 1. Identify what the reader should compare and choose a frame preset and appropriate plot type. Retain meaningful scientific labels and annotations when revising plots.
 2. Apply typography and artist settings, then inspect individual artists: styles alone may not cover existing annotations, colorbars, or libraries that reset defaults. For Matplotlib scatter plots, marker area is in pt² (`s=9` is the nominal counterpart of a 3 pt marker), while line-plot marker size is in pt.
-3. Choose colors using [color guidance](references/colors.md). Read it when choosing or changing palettes, encoding ordered values, or preparing grayscale comparisons.
+3. Use the [color guidance](references/colors.md) for exact colors by mark, stepped gradients across ordered curves, grayscale comparisons, and data colormaps. Keep all text black even when it identifies a colored series.
 4. Set tick locators for the scale. A locator's interval count is not its visible tick count; check the rendered ticks. Preserve meaningful category labels rather than silently discarding categories to reach a numeric tick target. Logarithmic major labels should retain meaningful powers of ten; thin them when needed. For other logarithm bases, choose minor positions appropriate to that base rather than applying decimal 2/5 positions blindly.
 5. Define error bars and uncertainty in the notebook caption (for example SD, SEM, or a specified confidence interval), using only information supported by the data. Do not invent uncertainty, sample counts, or statistical results. Disclose filtering, normalization, smoothing, fitting, and other transformations outside the image; do not silently modify data to improve appearance.
 6. Export and inspect using [export and quality guidance](references/export-and-quality.md). Read it before saving deliverables or reviewing publication readiness.

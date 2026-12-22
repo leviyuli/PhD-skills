@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="296"
+     viewBox="0 0 510 296" role="img" aria-labelledby="arm-title arm-desc">
+  <title id="arm-title">Endpoint motion about a fixed elbow</title>
+  <desc id="arm-desc">A dashed arc through the blue tip of a two-link arm shows the path of its tip as the outer link pivots about the elbow.</desc>
+  <rect width="510" height="296" fill="#FFFFFF"/>
+  <g fill="none" stroke="#B8C0C5" stroke-width="2" stroke-linecap="round">
+    <path d="M28 250 H482"/>
+    <path d="M432.12 47.99 A204.64 204.64 0 0 1 369.56 229.66" stroke-dasharray="7 7"/>
+  </g>
+  <g stroke="#252A2E" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M60 250 L84 202 H128 L152 250 Z" fill="#ADB8C2"/>
+    <rect x="89" y="195" width="215.11" height="34" rx="17"
+          transform="rotate(-46.79 106 212)" fill="#D9DFE4"/>
+    <rect x="216" y="66" width="232.64" height="28" rx="14"
+          transform="rotate(21.8014 230 80)" fill="#ADB8C2"/>
+    <circle cx="106" cy="212" r="10" fill="#FFFFFF"/>
+    <circle cx="230" cy="80" r="10" fill="#FFFFFF"/>
+    <circle cx="420" cy="156" r="11" fill="#7CB7DD" stroke-width="2"/>
+  </g>
+</svg>

@@ -34,11 +34,12 @@ Export the same figure as **PDF**, **SVG**, and **600 dpi PNG** on a white backg
 Render or open the exported figure and review it at its intended publication size, not only enlarged on screen. Check:
 
 - Correct frame and full canvas dimensions; no clipping at the canvas boundary or overlap among labels, tick text, legends, and colorbars. Surrounding content expands the canvas without reducing the frame.
-- All text is 7 pt, including offset notation, colorbar text, legend titles, and scientific annotations; Arial or the stated fallback is actually used.
+- All text is 7 pt and opaque black (`#000000`), including offset notation, colorbar text, legend titles, and scientific annotations. Verify Arial or the stated fallback is actually used.
 - Cartesian plots have open top/right sides, outward bottom/left ticks, and the specified line weights. Major information is distinguishable from secondary information without making the latter disappear.
 - Tick counts are appropriate for the available space. Linear axes have no minor ticks; base-10 log axes have unlabeled 2/5 minor ticks per decade. Major tick length/width and log minor length/width follow the core standard.
 - Units use the quantity / unit convention with proper exponents. No title or caption is embedded in the image unless explicitly requested.
-- Sample encodings remain consistent and distinguishable. Inside legends fit wholly within the axes bounds, preferably at the upper right, and conceal no data, uncertainty, or annotations. Legend line samples and bar/patch handles are compact, distinguishable, and fully visible. Outside legends sit to the right, clear of labels and colorbars. Heatmap normalization represents the intended comparison and the colorbar remains readable.
+- Sample encodings remain consistent and distinguishable. Check that lighter markers and pale fills remain visible beside stronger lines and that ordered curves retain a clear progression in grayscale.
+- Inside legends fit wholly within the axes bounds, preferably at the upper right, and conceal no data, uncertainty, or annotations. Legend line samples and bar/patch handles are compact, distinguishable, and fully visible. Outside legends sit to the right, clear of labels and colorbars. Heatmap normalization represents the intended comparison and the colorbar remains readable.
 - Error-bar meaning is explained outside the image, transformations are disclosed, and the plot still represents the source data faithfully.
 
 Fix any observed issues and re-export affected files. If visual inspection cannot be performed in the current environment, state which checks were completed and that visual review remains outstanding; do not claim a visual pass.

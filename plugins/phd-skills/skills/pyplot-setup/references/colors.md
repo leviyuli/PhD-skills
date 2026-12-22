@@ -2,12 +2,29 @@
 
 Use color to convey relationships or distinguish samples. Reuse the same sample-to-color, marker, and line-style mapping across related figures, even when the plotting order changes. Avoid excessive colors; use shapes or line styles as a second cue when color alone is hard to distinguish at publication size.
 
+## Default comparison colors
+
+For up to three distinct groups, use the rows in order. Keep each group's hue across mark types and panels. Use only the rows needed.
+
+| Group | Line or outline | Dot or marker face | Large area or band |
+| --- | --- | --- | --- |
+| 1 · Blue | `#3498DB` | `#7CB7DD` | `#E1F0FA` |
+| 2 · Red | `#FF3B30` | `#F87569` | `#FDE6E3` |
+| 3 · Teal | `#58BDB7` | `#9AD4D0` | `#E0F3F2` |
+
+Set `color` and `markerfacecolor` separately in `plot`, `facecolors` in `scatter`, and `facecolor` in `fill_between`. Add a thin black marker edge where separation is needed. Use the pale fill directly so outlines and text stay opaque.
+
+Keep every text element black (`#000000`). Set `text.color`, `axes.labelcolor`, `xtick.labelcolor`, `ytick.labelcolor`, and `legend.labelcolor` to black before plotting. Check existing artists and annotations after styling. Place text on white or a pale background, moving it outside dark regions when needed.
+
+For ordered curves such as successive cycles, give each curve one solid color sampled in sequence. For example, sample `LinearSegmentedColormap.from_list("cycles", ["#7CB7DD", "#3498DB", "#404040"])` at `np.linspace(0, 1, n)` for a blue-to-charcoal series. A second hue or separated gray levels can also show progression. Make the order clear with a key or black endpoint labels and verify that adjacent steps remain legible in grayscale.
+
 ## Choose by data meaning
 
-| Data meaning | Starting choice from the supplied collection |
+| Data meaning | Starting choice |
 | --- | --- |
-| Distinct, unordered samples | Categorical `batlowS` |
-| Ordered values or magnitude | Sequential `batlow` |
+| Distinct, unordered samples | Comparison colors above for up to three groups, categorical `batlowS` for larger sets |
+| Ordered curves | Stepped colors across curves as above |
+| Continuous magnitude or ordered fields | Sequential `batlow` |
 | Deviations about a meaningful reference | Diverging `vik`, with the normalization centered at that reference |
 | Periodic values such as phase | Cyclic `romaO`, with normalization covering the actual period |
 | Grayscale sample comparison | Separated gray levels, supported by marker shapes or line styles |

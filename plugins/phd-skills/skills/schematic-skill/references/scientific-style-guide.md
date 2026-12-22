@@ -1,6 +1,6 @@
 # Scientific Schematic Style Guide
 
-Use these visual tokens and object-drawing conventions for the minimal concept selected in `SKILL.md`. Layout options apply when needed or requested; they do not expand the selected idea. User-requested variations may override individual tokens while preserving scientific fidelity, legibility, and editability.
+Use minimalist 2D technical line art. Draw a recognizable silhouette on white, separate parts with flat grays, and put the accent where the interaction happens. The [articulated arm](articulated-arm.svg) shows the intended line weight and spacing. Honor requested variations in geometry and mark colors while preserving the scope selected in `SKILL.md`, scientific fidelity and editability.
 
 ## Contents
 
@@ -21,21 +21,31 @@ Use these visual tokens and object-drawing conventions for the minimal concept s
 
 | Role | Value | Use |
 |---|---|---|
-| Canvas | `#FFFFFF` | Entire background; no decorative texture |
-| Primary ink | `#252A2E` | Main outlines, primary labels, arrowheads |
-| Secondary | `#626D73` | Leaders, secondary labels, passive paths |
-| Structural gray | `#B8C0C5` | Boundaries, inactive components, construction facets |
-| Light fill | `#EEF1F2` | Neutral layers, vessels, panels, substrate regions |
-| Focal blue | `#4C78A8` | One active path, mechanism, or selected component |
-| Pale blue | `#DDE8F0` | Fill paired with the focal blue stroke |
+| Canvas | `#FFFFFF` | White background and open space |
+| Text | `#000000` | All visible type, at full opacity |
+| Outline | `#252A2E` | Object contours, joints and neutral arrowheads |
+| Secondary line | `#626D73` | Leaders and passive paths |
+| Reference line | `#B8C0C5` | Ground lines, guides and dashed reference geometry |
+| Neutral fills | `#D9DFE4`, `#ADB8C2` | Light bodies and darker adjoining parts |
 
-Blue is editorial emphasis, not a category palette. Use it on one focal mechanism or coherent active path. If several materials or phases must be distinguished, use lightness, hatching, outline style, and geometry first. Add categorical colors only when the user explicitly requests them.
+Use one accent, normally blue, for the focal mechanism or coherent path. For requested categories, use as many rows as needed in the order below. Keep each identity consistent across panels, legends, and related plots. Use shape, hatching or line style to distinguish materials and phases before adding hues.
+
+| Accent | Line or outline | Dot or marker face | Large area or band |
+| --- | --- | --- | --- |
+| Blue | `#3498DB` | `#7CB7DD` | `#E1F0FA` |
+| Red | `#FF3B30` | `#F87569` | `#FDE6E3` |
+| Teal | `#58BDB7` | `#9AD4D0` | `#E0F3F2` |
+
+Use the stronger stroke to define an active edge or trace. Give small dots a thin dark rim where needed. Keep broad regions, fluids and requested workflow blocks pale and flat. Tint the shape itself so nearby lines and text stay opaque. In the template, combine a hue and a mark in one class, such as `blue-line`, `red-dot` or `teal-fill`.
+
+For an ordered family of conceptual lines, step the color **between** lines. Give each path one solid stroke. A blue series can progress from `#7CB7DD` through `#3498DB` to charcoal `#404040`. A second hue or a light-to-dark grayscale sequence can also convey order. Keep the progression legible through spacing, line style or geometry. Avoid decorative gradients within objects.
 
 Every distinction must remain intelligible in grayscale. Never use color as the sole carrier of identity, state, direction, or hazard.
 
 ### Typography (when text is needed)
 
 - Default to no visible text. These sizes apply to essential or explicitly requested labels.
+- Always use opaque black (`#000000`) for labels, secondary notes, symbols, subscripts, legends, panel letters and headings. Use weight and placement for hierarchy. Place text on white or a pale fill, moving it outside dark geometry if needed.
 - Font stack: `Arial, Helvetica, sans-serif`; do not load web fonts.
 - Default label: 24 units, weight 400 or 500.
 - Emphasized component or panel heading: 28-32 units, weight 600.
@@ -48,6 +58,7 @@ Every distinction must remain intelligible in grayscale. Never use color as the 
 ### Stroke and Spacing
 
 - Base stroke: 2.5 units; secondary leader: 2 units; focal path: 3 units.
+- For a compact standalone drawing, crop the viewBox around the subject with breathing room. Check that fine lines and joints remain distinct at the intended size.
 - Use round line joins and caps for paths; apparatus boundaries may use square caps when physically meaningful.
 - Default outer margin: 64 units.
 - Panel gap when a panel layout is requested: 32-48 units.
@@ -69,7 +80,7 @@ Every distinction must remain intelligible in grayscale. Never use color as the 
 
 ### Default 2D
 
-Use side views, cross-sections, aligned states, and layer stacks. Show only dimensions that affect the scientific message. Simplify screws, housings, wiring, tubing bends, atomic detail, and background context unless they change function or interpretation.
+Use side views, cross-sections, aligned states, and layer stacks. Build the silhouette from simple paths, circles and polygons. Preserve telling details such as a white pivot, a contact gap or a material boundary. Use a faint baseline or a dashed alternate position only if it clarifies the relationship. Simplify screws, housings, wiring, tubing bends, atomic detail, and background context unless they change function or interpretation.
 
 ### Permitted Light 3D
 
@@ -100,7 +111,7 @@ Start without arrows or connectors. Add a directional mark only when the relatio
 | Primitive | Meaning |
 |---|---|
 | Solid dark arrow | Primary physical or causal direction |
-| Solid blue arrow | Focal active path or mechanism |
+| Solid accent arrow | Focal active path or mechanism, with the head matching the stroke |
 | Thin gray arrow | Secondary or contextual direction |
 | Dashed line or arrow | Boundary, hidden structure, passive/optional path, or reference level |
 | Wavy line | Radiation, excitation, or emitted light |
@@ -148,7 +159,7 @@ Use a minimal spatial arrangement, contact, nesting, layers, or a matched state 
 
 ### Mechanism
 
-Prefer a focused interaction or interface cross-section. Use matched states when change is essential, keeping unchanged geometry fixed. Blue identifies the active region. Include only supported directionality and the marks needed to understand it.
+Prefer a focused interaction or interface cross-section. Use matched states when change is essential, keeping unchanged geometry fixed. Highlight only the active region. Include only supported directionality and the marks needed to understand it.
 
 ### Experimental Setup
 
@@ -176,7 +187,7 @@ Do not produce:
 
 - Start from the existing template. Keep `<title>` first and `<desc>` second, replace their placeholders, use unique IDs, and connect them through `aria-labelledby` with `role="img"`. This accessibility text remains required in drawings without visible labels.
 - Keep vector geometry, inline styles, and local fragment references self-contained. Add no HTML wrapper, raster `<image>`, scripts, external fonts, stylesheets, network URLs, or data URLs. Remove unused definitions and instructional comments from the final SVG.
-- Keep any visible text editable as `<text>`, using `<tspan>` for scientific notation. Retain palette tokens and use blue only for the focal region or coherent path. Version existing output filenames unless replacement was requested.
+- Keep visible text editable as `<text>`, using `<tspan>` for scientific notation. Keep text outside translucent groups. Check the rendered fill of every text style, including nested spans. Version existing output filenames unless replacement was requested.
 - Run `scripts/validate_svg.py <output.svg>` with Python 3. Inspect the actual render at full and approximately half size for overlaps, clipping, ambiguous contacts, and grayscale readability. Correct defects before delivery.
 
 ## Preflight Checklist
@@ -186,9 +197,9 @@ Do not produce:
 - [ ] Explicitly required content and requested image counts are preserved.
 - [ ] No actual-looking data or invented quantitative detail appears.
 - [ ] The figure is 2D unless light 3D materially improves spatial understanding.
-- [ ] Blue is limited to one focal mechanism or coherent path.
+- [ ] One focal mechanism is clear. Accents use strong strokes, lighter dots and pale fills. Additional hues identify requested distinctions.
 - [ ] Every distinction survives grayscale viewing.
-- [ ] Visible labels and arrows are absent unless essential or requested; any text is editable, horizontal, at least 20 units, and clear of lines.
+- [ ] Labels and arrows are absent unless essential or requested. All visible text is opaque black (`#000000`), editable, horizontal, at least 20 units and clear of lines.
 - [ ] Leaders do not cross; flow arrows cannot be mistaken for leaders.
 - [ ] Supporting context stays in the accompanying note; additional panels appear only when requested.
 - [ ] `<title>`, `<desc>`, `role="img"`, and unique IDs are present.

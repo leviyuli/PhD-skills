@@ -10,97 +10,58 @@
 
   <defs>
     <style>
-      :root {
-        --canvas: #FFFFFF;
-        --ink: #252A2E;
-        --secondary: #626D73;
-        --structure: #B8C0C5;
-        --fill: #EEF1F2;
-        --accent: #4C78A8;
-        --accent-fill: #DDE8F0;
+      text { font-family: Arial, Helvetica, sans-serif; }
+      text, tspan, textPath {
+        fill: #000000 !important;
+        fill-opacity: 1 !important;
+        stroke: none !important;
+        opacity: 1 !important;
       }
-
-      text {
-        font-family: Arial, Helvetica, sans-serif;
-        fill: var(--ink);
-      }
-
       .label { font-size: 24px; font-weight: 400; }
       .label-strong { font-size: 28px; font-weight: 600; }
-      .annotation { font-size: 20px; fill: var(--secondary); }
+      .annotation { font-size: 20px; }
       .panel-letter { font-size: 36px; font-weight: 700; }
-      .outline {
+
+      .outline, .secondary-line, .leader, .baseline, .boundary,
+      .flow, .flow-secondary, .flow-accent, .radiation, .accent-line,
+      .flow-blue, .flow-red, .flow-teal, .blue-line, .red-line, .teal-line {
         fill: none;
-        stroke: var(--ink);
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .outline, .flow { stroke: #252A2E; stroke-width: 2.5; }
+      .secondary-line, .leader, .flow-secondary { stroke: #626D73; stroke-width: 2; }
+      .baseline, .boundary { stroke: #B8C0C5; stroke-width: 2; }
+      .boundary { stroke-dasharray: 10 8; }
+
+      .neutral-fill, .part-fill, .facet-top, .facet-front, .facet-side {
+        stroke: #252A2E;
         stroke-width: 2.5;
-        stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .secondary-line {
-        fill: none;
-        stroke: var(--secondary);
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .boundary {
-        fill: none;
-        stroke: var(--structure);
-        stroke-width: 2;
-        stroke-dasharray: 10 8;
-      }
-      .leader {
-        fill: none;
-        stroke: var(--secondary);
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .flow {
-        fill: none;
-        stroke: var(--ink);
-        stroke-width: 2.5;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        marker-end: url(#arrow-ink);
-      }
-      .flow-secondary {
-        fill: none;
-        stroke: var(--secondary);
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        marker-end: url(#arrow-secondary);
-      }
-      .flow-accent {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        marker-end: url(#arrow-accent);
-      }
-      .accent-line {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-      .radiation {
-        fill: none;
-        stroke: var(--accent);
-        stroke-width: 3;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-        marker-end: url(#arrow-accent);
-      }
-      .neutral-fill { fill: var(--fill); stroke: var(--ink); stroke-width: 2.5; }
-      .accent-fill { fill: var(--accent-fill); stroke: var(--accent); stroke-width: 3; }
-      .fluid-fill { fill: var(--accent-fill); fill-opacity: 0.62; stroke: var(--secondary); stroke-width: 2; }
-      .facet-top { fill: #F6F7F7; stroke: var(--ink); stroke-width: 2.5; }
-      .facet-front { fill: var(--fill); stroke: var(--ink); stroke-width: 2.5; }
-      .facet-side { fill: #D8DEE1; stroke: var(--ink); stroke-width: 2.5; }
+      .neutral-fill, .facet-front { fill: #D9DFE4; }
+      .part-fill, .facet-side { fill: #ADB8C2; }
+      .facet-top { fill: #F6F7F7; }
+
+      .blue-line, .flow-blue, .blue-fill, .accent-line, .flow-accent,
+      .accent-fill, .radiation { stroke: #3498DB; stroke-width: 3; }
+      .red-line, .flow-red, .red-fill { stroke: #FF3B30; stroke-width: 3; }
+      .teal-line, .flow-teal, .teal-fill { stroke: #58BDB7; stroke-width: 3; }
+
+      .blue-dot, .red-dot, .teal-dot { stroke: #252A2E; stroke-width: 2; }
+      .blue-dot { fill: #7CB7DD; }
+      .red-dot { fill: #F87569; }
+      .teal-dot { fill: #9AD4D0; }
+      .blue-fill, .accent-fill, .fluid-fill { fill: #E1F0FA; }
+      .red-fill { fill: #FDE6E3; }
+      .teal-fill { fill: #E0F3F2; }
+      .fluid-fill { stroke: #626D73; stroke-width: 2; }
+
+      .flow { marker-end: url(#arrow-ink); }
+      .flow-secondary { marker-end: url(#arrow-secondary); }
+      .flow-blue, .flow-accent, .radiation { marker-end: url(#arrow-accent); }
+      .flow-red { marker-end: url(#arrow-red); }
+      .flow-teal { marker-end: url(#arrow-teal); }
     </style>
 
     <marker id="arrow-ink" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
@@ -110,7 +71,13 @@
       <path d="M 0 0 L 10 5 L 0 10 Z" fill="#626D73"/>
     </marker>
     <marker id="arrow-accent" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#4C78A8"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#3498DB"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#FF3B30"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#58BDB7"/>
     </marker>
 
     <pattern id="hatch-diagonal" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
@@ -161,14 +128,11 @@
   <rect width="1600" height="900" fill="#FFFFFF"/>
 
   <!--
-    Replace this empty group with the scientific content.
-    Useful examples:
-      <use href="#primitive-axonometric-block" x="120" y="240" width="420" height="285"/>
-      <path class="flow-accent" d="M 240 560 H 640"/>
-      <path class="radiation" d="M 160 300 q 24 -24 48 0 t 48 0 t 48 0"/>
-      <polyline class="leader" points="420,260 480,220 620,220"/>
-      <text class="label" x="640" y="228">Component</text>
-    Remove every unused definition or example comment when the final SVG benefits from a smaller source.
+    Draw one mechanism in the group below. Start with neutral-fill and part-fill
+    for the body, then highlight one active feature with blue-line, blue-dot
+    or blue-fill. Add red and teal only for additional requested distinctions.
+    Omit labels and arrows unless essential or requested. Keep text outside
+    translucent groups. Remove unused definitions and this comment.
   -->
   <g id="schematic-content"/>
 </svg>

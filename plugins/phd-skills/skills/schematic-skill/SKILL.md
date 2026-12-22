@@ -2,7 +2,7 @@
 name: schematic-skill
 description: Develop initial ideas and abstract concepts into minimal, editable SVG illustrations. Distill long scientific or project context into one visualizable idea, or draw a clean simple object. Use for qualitative concepts and mechanisms; measured-data plotting is outside this skill.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Schematic Skill
@@ -20,9 +20,10 @@ Preserve supplied scientific meaning. Do not invent components, causal claims, m
 ## Draw minimally
 
 - Default to one focused illustration with essential forms, generous whitespace, no visible text, and no arrows. Use arrangement, contact, shape, or a change of state to carry the meaning.
-- Add a short label or directional mark only when essential or explicitly requested. Keep explanation outside the image.
+- Add a short label or directional mark only when essential or explicitly requested. All visible text must be opaque black (`#000000`), including annotations and panel letters. Keep explanation outside the image.
 - Simplify an overloaded concept by narrowing its focus. Create figure series, panel grids, or overview/detail expansions only when requested.
-- Read the [style guide](references/scientific-style-guide.md) for the existing palette, object vocabulary, and SVG mechanics. Use the [template](assets/schematic-template.svg), replacing accessibility placeholders and removing unused content. Default to 2D; use restrained depth when spatial understanding requires it.
+- Default to minimalist 2D technical line art on white. Use thin dark outlines, flat cool-gray components and a small accent at the point of interest. Use restrained depth only when spatial understanding requires it.
+- Read the [style guide](references/scientific-style-guide.md) and start from the [SVG template](assets/schematic-template.svg). Use blue first, then red and teal for additional distinctions. Use stronger strokes, lighter dots and pale area fills. Replace accessibility placeholders and remove unused content.
 - Consult the [example analysis](references/example-analysis.md) for example matching or provenance. For a direct comparison, use the examples PDF supplied with the request. Example density does not set the new drawing's scope.
 
 ## Check and deliver

@@ -239,6 +239,6 @@ This reference records the visual characteristics extracted from all 25 pages of
 - **Reusable characteristics:** One operation per panel and explicit sequence from acquisition to interpretation.
 - **Exclude from the skill:** Raw intensity images, measured profiles, numerical thresholds, and final reconstructed phase-distribution data.
 
-## Resulting Default
+## Applying the examples
 
-The locked style keeps the examples' clarity, hierarchy, repeated geometry, overview-to-detail structure, and restrained scientific palette. It deliberately removes their data plots, numerical comparisons, microscopy-like images, decorative realism, and multi-accent color where those elements are not necessary for a qualitative schematic.
+Reuse the examples' hierarchy, alignment and repeated geometry. Follow the [current style guide](scientific-style-guide.md) for the palette, black text and drawing conventions. The source examples' colors, label density and multi-panel layouts describe the originals. Keep new schematics sparse and qualitative, expanding them only as requested.
