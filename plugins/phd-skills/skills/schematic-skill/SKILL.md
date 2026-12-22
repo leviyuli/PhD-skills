@@ -1,15 +1,23 @@
 ---
 name: schematic-skill
-description: Develop initial ideas and abstract concepts into minimal, editable SVG illustrations. Distill long scientific or project context into one visualizable idea, or draw a clean simple object. Use for qualitative concepts and mechanisms; measured-data plotting is outside this skill.
+description: Distill initial ideas or long scientific context into one minimal, editable SVG illustration. Draw simple objects and qualitative mechanisms, or review existing illustrations for clarity and scientific fidelity. Route measured data plots to a plotting workflow.
 metadata:
   version: "1.2"
 ---
 
 # Schematic Skill
 
+## Review an existing illustration
+
+For illustration checks, including Joule PDF reviews, inspect the supplied artwork at full size and at its intended placement. Compare component relationships, connections, arrow directions and labels with the source, caption and surrounding text. Look for clipped or overlapping marks, ambiguous leaders and distinctions lost at reduced size or in grayscale.
+
+Preserve the original colors, labels, panel composition and scientific content. Report specific problems by figure or panel, then return to the calling workflow. Use the drawing instructions and SVG validator below only when creating or revising a schematic.
+
+## Create a schematic
+
 Construct a clear visual idea and draw it as one self-contained SVG. Preserve clean object drawing and keep the composition sparse.
 
-## Distill the idea
+### Distill the idea
 
 Choose one relationship, interaction, structure, or change the viewer should understand. For an undeveloped idea, formulate a concrete visual framing; identify consequential interpretations as proposals in the accompanying note.
 
@@ -17,7 +25,7 @@ Treat a long abstract's background, methods, results, and applications as contex
 
 Preserve supplied scientific meaning. Do not invent components, causal claims, measurements, or results. Keep qualitative profiles clearly conceptual; route measured-data plots to a plotting workflow.
 
-## Draw minimally
+### Draw minimally
 
 - Default to one focused illustration with essential forms, generous whitespace, no visible text, and no arrows. Use arrangement, contact, shape, or a change of state to carry the meaning.
 - Add a short label or directional mark only when essential or explicitly requested. All visible text must be opaque black (`#000000`), including annotations and panel letters. Keep explanation outside the image.
@@ -26,7 +34,7 @@ Preserve supplied scientific meaning. Do not invent components, causal claims, m
 - Read the [style guide](references/scientific-style-guide.md) and start from the [SVG template](assets/schematic-template.svg). Use blue first, then red and teal for additional distinctions. Use stronger strokes, lighter dots and pale area fills. Replace accessibility placeholders and remove unused content.
 - Consult the [example analysis](references/example-analysis.md) for example matching or provenance. For a direct comparison, use the examples PDF supplied with the request. Example density does not set the new drawing's scope.
 
-## Check and deliver
+### Check and deliver
 
 Apply a deletion pass: every form and mark must contribute to the chosen idea. Check scientific fidelity and explicit requirements. Run `scripts/validate_svg.py <output.svg>`, then inspect the rendered SVG at full and reduced size for clarity, clipping, and grayscale readability.
 
