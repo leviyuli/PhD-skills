@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Skills: Pyplot Setup"
+  short_description: "Prepare publication figures with Matplotlib"
+  default_prompt: "Use $pyplot-setup to format these scientific plots for publication and check their legibility at the final size."

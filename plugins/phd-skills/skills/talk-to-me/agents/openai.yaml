@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Skills: Talk to Me"
+  short_description: "Evaluate a paper’s argument and its supporting evidence"
+  default_prompt: "Use $talk-to-me to answer my question from the paper’s perspective and assess it against independent evidence."

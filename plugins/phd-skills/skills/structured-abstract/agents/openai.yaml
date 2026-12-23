@@ -1,10 +1,7 @@
 interface:
-  display_name: Shape Research Story
-  short_description: Turn ideas and manuscripts into research blueprints
-  default_prompt: Use $structured-abstract to organize these research notes into
-    a rigorous Science-style blueprint and structured abstract.
-  icon_small: assets/icon.svg
-  icon_large: assets/icon.svg
+  display_name: "PhD Skills: Structured Abstract"
+  short_description: "Turn research notes into a structured abstract"
+  default_prompt: "Use $structured-abstract to organize these research notes into a rigorous Science-style blueprint and structured abstract."
 policy:
   products:
   - chatgpt

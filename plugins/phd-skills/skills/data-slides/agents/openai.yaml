@@ -1,4 +1,4 @@
 interface:
-  display_name: "Data Slides"
+  display_name: "PhD Skills: Data Slides"
   short_description: "Summarize measurements and organize detailed figure pages"
   default_prompt: "Use $data-slides to create one or two summary pages followed by the complete detailed measurements, with selectable SVG plots and plain Excel files for pages plotted from raw data."

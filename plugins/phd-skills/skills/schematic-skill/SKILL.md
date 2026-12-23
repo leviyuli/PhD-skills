@@ -5,7 +5,7 @@ metadata:
   version: "1.2"
 ---
 
-# Schematic Skill
+# Schematics
 
 ## Review an existing illustration
 

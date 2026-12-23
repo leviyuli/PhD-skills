@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Skills: Joule PDF"
+  short_description: "Format technical material as a Joule-style A4 PDF"
+  default_prompt: "Use $joule-pdf to prepare an editable Markdown draft for my review, then format the approved text and figures as a Joule-style PDF."

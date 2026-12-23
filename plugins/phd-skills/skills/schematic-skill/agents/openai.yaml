@@ -1,7 +1,6 @@
 interface:
-  display_name: "Schematic Skill"
-  short_description: "Distill ideas into minimal SVG concept sketches"
-  brand_color: "#4C78A8"
+  display_name: "PhD Skills: Schematics"
+  short_description: "Draw or review editable scientific illustrations"
   default_prompt: "Use $schematic-skill to develop my idea or distill this context into one minimal SVG illustration, with text and arrows only when essential."
 
 policy:

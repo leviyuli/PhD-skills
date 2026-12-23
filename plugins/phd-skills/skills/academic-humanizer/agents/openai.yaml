@@ -1,0 +1,4 @@
+interface:
+  display_name: "PhD Skills: Academic Humanizer"
+  short_description: "Edit academic prose while preserving evidence and voice"
+  default_prompt: "Use $academic-humanizer to revise this draft for clarity while preserving my voice, citations, and evidence."

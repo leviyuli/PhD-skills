@@ -3,7 +3,7 @@ name: structured-abstract
 description: Organize fragmented research ideas, compare candidate project directions, fill research-story blueprints, and convert manuscripts, proposals, results, or notes into rigorous Science-style structured summaries. Use for research ideation, story architecture, claim–evidence mapping, manuscript distillation, structured abstracts with INTRODUCTION/RATIONALE/RESULTS/CONCLUSION, review summaries with BACKGROUND/ADVANCES/OUTLOOK, or revision of an existing scientific summary across experimental, computational, clinical, social, engineering, and physical sciences.
 ---
 
-# Shape Research Story
+# Structured Abstract
 
 Turn incomplete ideas or dense source material into a coherent research story while preserving the boundary between evidence and speculation.
 
