@@ -2,5 +2,5 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "phd-skills",
   "version": "0.1.1",
-  "description": "Seven skills for reading papers, writing about research, and preparing figures and technical reports."
+  "description": "Eight skills for reading papers, writing about research, organizing data slides, and preparing figures and technical reports."
 }

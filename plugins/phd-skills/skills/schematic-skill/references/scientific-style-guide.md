@@ -23,22 +23,31 @@ Use minimalist 2D technical line art. Draw a recognizable silhouette on white, s
 |---|---|---|
 | Canvas | `#FFFFFF` | White background and open space |
 | Text | `#000000` | All visible type, at full opacity |
-| Outline | `#252A2E` | Object contours, joints and neutral arrowheads |
+| Frame or outline | Black `#000000` or dark gray `#404040` | Optional contours, joints, grouping frames and inset borders |
 | Secondary line | `#626D73` | Leaders and passive paths |
 | Reference line | `#B8C0C5` | Ground lines, guides and dashed reference geometry |
 | Neutral fills | `#D9DFE4`, `#ADB8C2` | Light bodies and darker adjoining parts |
 
-Use one accent, normally blue, for the focal mechanism or coherent path. For requested categories, use as many rows as needed in the order below. Keep each identity consistent across panels, legends, and related plots. Use shape, hatching or line style to distinguish materials and phases before adding hues.
+Highlight the active feature with one solid accent. Match the same feature across panels and related plots. Use pale tints for broad regions or fluids and keep the text opaque. The template uses `red-dot` for rose, `teal-line` for a teal path and `blue-fill` for a pale blue region.
 
-| Accent | Line or outline | Dot or marker face | Large area or band |
+| Highlight | Solid | Example gradient steps, light to dark | Pale fill |
 | --- | --- | --- | --- |
-| Blue | `#3498DB` | `#7CB7DD` | `#E1F0FA` |
-| Red | `#FF3B30` | `#F87569` | `#FDE6E3` |
-| Teal | `#58BDB7` | `#9AD4D0` | `#E0F3F2` |
+| Rose | `#CD6171` | `#E6B0B8` → `#DC909C` → `#CD6171` | `#F8E7EA` |
+| Teal | `#0195A1` | `#80CAD0` → `#4DB5BD` → `#0195A1` | `#D9EFF1` |
+| Blue | `#2171B5` | `#90B8DA` → `#649CCB` → `#2171B5` | `#DEEAF4` |
 
-Use the stronger stroke to define an active edge or trace. Give small dots a thin dark rim where needed. Keep broad regions, fluids and requested workflow blocks pale and flat. Tint the shape itself so nearby lines and text stay opaque. In the template, combine a hue and a mark in one class, such as `blue-line`, `red-dot` or `teal-fill`.
+For extra distinctions, first sample a gradient of a highlight color. Give each related path or component one flat step, with no decorative shading inside an object. If that would imply a false ordering or the steps are too similar, try grayscale. Use shape, hatching or line style to reinforce distinctions. Only if more hues are still necessary, choose from the 15-color fallback palette below.
 
-For an ordered family of conceptual lines, step the color **between** lines. Give each path one solid stroke. A blue series can progress from `#7CB7DD` through `#3498DB` to charcoal `#404040`. A second hue or a light-to-dark grayscale sequence can also convey order. Keep the progression legible through spacing, line style or geometry. Avoid decorative gradients within objects.
+| Color | Hex | Color | Hex |
+| --- | --- | --- | --- |
+| Black | `#000000` | Orange | `#F4A637` |
+| Light blue | `#B6DBFF` | Vermilion | `#DB5829` |
+| Mid blue | `#7BB0DF` | Maroon | `#894B45` |
+| Dark blue | `#1964B0` | Light purple | `#D2BBD7` |
+| Light teal | `#00C992` | Purple | `#AE75A2` |
+| Teal | `#008A69` | Dark purple | `#882D71` |
+| Dark teal | `#386350` | Gray | `#DEDEDE` |
+| Yellow | `#E9DC6D` | | |
 
 Every distinction must remain intelligible in grayscale. Never use color as the sole carrier of identity, state, direction, or hazard.
 
@@ -57,7 +66,9 @@ Every distinction must remain intelligible in grayscale. Never use color as the 
 
 ### Stroke and Spacing
 
-- Base stroke: 2.5 units; secondary leader: 2 units; focal path: 3 units.
+- Omit unnecessary frames. For object contours, panel borders and inset frames, use **0.5 pt** for a fine edge or **1 pt** for a stronger edge, in black or dark gray. Accent colors belong on the feature, fill or active path. Keep its frame neutral.
+- In the template, `class="teal-fill"` has no edge. Add `frame` for 0.5 pt or `frame-strong` for 1 pt. Add `frame-black` to either for black. Use `fill="none"` for an empty panel frame.
+- Set unitless SVG stroke widths to `target pt × viewBox width / placed width in pt`. At the template's native 1600 CSS px (1200 pt), 0.5 pt and 1 pt correspond to 0.666667 and 1.333333 units. Recalculate after resizing, including any group or symbol scaling. Check the rendered widths at final placement.
 - For a compact standalone drawing, crop the viewBox around the subject with breathing room. Check that fine lines and joints remain distinct at the intended size.
 - Use round line joins and caps for paths; apparatus boundaries may use square caps when physically meaningful.
 - Default outer margin: 64 units.
@@ -117,7 +128,7 @@ Start without arrows or connectors. Add a directional mark only when the relatio
 | Wavy line | Radiation, excitation, or emitted light |
 | Double-headed arrow | Reversible exchange or explicitly bidirectional motion |
 | Leader without arrowhead | Component identification only |
-| Dotted frame | Zoom source or conceptual grouping |
+| Dashed or dotted neutral frame | Zoom source or conceptual grouping |
 
 - Use orthogonal connectors for workflow and system relationships.
 - Straight, diagonal, curved, or wavy arrows are permitted for physical direction, force vectors, particle motion, light paths, electron transfer, diffusion, and reaction pathways.
@@ -197,7 +208,8 @@ Do not produce:
 - [ ] Explicitly required content and requested image counts are preserved.
 - [ ] No actual-looking data or invented quantitative detail appears.
 - [ ] The figure is 2D unless light 3D materially improves spatial understanding.
-- [ ] One focal mechanism is clear. Accents use strong strokes, lighter dots and pale fills. Additional hues identify requested distinctions.
+- [ ] One focal mechanism is clear. Related parts use consistent accents, with pale tints for broad fills.
+- [ ] Every frame or object outline is black or dark gray and measures 0.5 pt or 1 pt at final size.
 - [ ] Every distinction survives grayscale viewing.
 - [ ] Labels and arrows are absent unless essential or requested. All visible text is opaque black (`#000000`), editable, horizontal, at least 20 units and clear of lines.
 - [ ] Leaders do not cross; flow arrows cannot be mistaken for leaders.

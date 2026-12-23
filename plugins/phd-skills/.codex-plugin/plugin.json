@@ -1,11 +1,11 @@
 {
   "name": "phd-skills",
   "version": "0.1.1",
-  "description": "Seven skills for reading papers, writing about research, and preparing figures and technical reports.",
+  "description": "Eight skills for reading papers, writing about research, organizing data slides, and preparing figures and technical reports.",
   "skills": "./skills/",
   "interface": {
     "displayName": "PhD Skills",
-    "shortDescription": "Read papers, edit research writing, and prepare figures and reports.",
+    "shortDescription": "Read papers, edit research writing, and prepare figures, data slides and reports.",
     "category": "Productivity"
   }
 }

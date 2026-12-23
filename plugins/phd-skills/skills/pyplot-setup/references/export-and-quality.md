@@ -20,6 +20,24 @@ Record the requested frame dimensions and resulting full canvas dimensions separ
 
 Notebook display scaling and automatic inline cropping are not evidence of the exported physical size. Inspect saved files independently of how the notebook displays them.
 
+### Nyquist scale check
+
+Check that overlaid traces remain distinguishable. For the preferred square frame, verify equal numeric spans. For both square and rectangular frames, compare the physical size per unit after the final draw using the active axes bounds, excluding margins and labels.
+
+```python
+from math import isclose
+
+fig.canvas.draw()
+box = ax.get_window_extent()
+x0, x1 = ax.get_xlim()
+y0, y1 = ax.get_ylim()
+assert ax.get_xscale() == ax.get_yscale() == "linear"
+assert y0 == 0 and y1 > 0 and x1 > x0
+assert isclose(box.width / (x1 - x0), box.height / (y1 - y0), rel_tol=1e-9)
+```
+
+Preserve the aspect ratio in the document or slide. Verify equal distances for equal numeric increments and a zero y minimum in the placed figure. If the frame does not fit, adjust the layout or regenerate it at the intended dimensions. Never stretch one direction to fill the available space.
+
 ## Default deliverables
 
 Export the same figure as **PDF**, **SVG**, and **600 dpi PNG** on a white background. These are defaults, subject to explicit task or submission requirements.
@@ -34,11 +52,13 @@ Export the same figure as **PDF**, **SVG**, and **600 dpi PNG** on a white backg
 Render or open the exported figure and review it at its intended publication size, not only enlarged on screen. Check:
 
 - Correct frame and full canvas dimensions; no clipping at the canvas boundary or overlap among labels, tick text, legends, and colorbars. Surrounding content expands the canvas without reducing the frame.
+- Compare similar panels side by side at final placement. Match axes dimensions, units, ranges, scale types and tick intervals. Make any necessary differences in scale easy to see.
+- Numeric labels show at most two decimal places. Check for duplicate ticks, negative zero and misleading rounding. Confirm the underlying values retain their original precision.
 - All text is 7 pt and opaque black (`#000000`), including offset notation, colorbar text, legend titles, and scientific annotations. Verify Arial or the stated fallback is actually used.
-- Cartesian plots have open top/right sides, outward bottom/left ticks, and the specified line weights. Major information is distinguishable from secondary information without making the latter disappear.
+- Cartesian plots have outward bottom/left ticks and normally open top/right sides. Check dot and bar outlines separately from the axes. Prefer no outline or enclosing box. Any such edge is 0.5 pt black, even for highlighted marks and their legend handles.
 - Tick counts are appropriate for the available space. Linear axes have no minor ticks; base-10 log axes have unlabeled 2/5 minor ticks per decade. Major tick length/width and log minor length/width follow the core standard.
 - Units use the quantity / unit convention with proper exponents. No title or caption is embedded in the image unless explicitly requested.
-- Sample encodings remain consistent and distinguishable. Check that lighter markers and pale fills remain visible beside stronger lines and that ordered curves retain a clear progression in grayscale.
+- Key lines and bar fills use the intended [highlight colors](colors.md). Check that supporting shades stay visible without drawing attention away from the highlights. Verify consistent sample identities and a legible progression in grayscale.
 - Inside legends fit wholly within the axes bounds, preferably at the upper right, and conceal no data, uncertainty, or annotations. Legend line samples and bar/patch handles are compact, distinguishable, and fully visible. Outside legends sit to the right, clear of labels and colorbars. Heatmap normalization represents the intended comparison and the colorbar remains readable.
 - Error-bar meaning is explained outside the image, transformations are disclosed, and the plot still represents the source data faithfully.
 

@@ -29,33 +29,39 @@
         stroke-linecap: round;
         stroke-linejoin: round;
       }
-      .outline, .flow { stroke: #252A2E; stroke-width: 2.5; }
-      .secondary-line, .leader, .flow-secondary { stroke: #626D73; stroke-width: 2; }
-      .baseline, .boundary { stroke: #B8C0C5; stroke-width: 2; }
+      .flow { stroke: #404040; }
+      .secondary-line, .leader, .flow-secondary { stroke: #626D73; }
+      .baseline { stroke: #B8C0C5; }
       .boundary { stroke-dasharray: 10 8; }
 
-      .neutral-fill, .part-fill, .facet-top, .facet-front, .facet-side {
-        stroke: #252A2E;
-        stroke-width: 2.5;
-        stroke-linejoin: round;
-      }
       .neutral-fill, .facet-front { fill: #D9DFE4; }
       .part-fill, .facet-side { fill: #ADB8C2; }
       .facet-top { fill: #F6F7F7; }
 
-      .blue-line, .flow-blue, .blue-fill, .accent-line, .flow-accent,
-      .accent-fill, .radiation { stroke: #3498DB; stroke-width: 3; }
-      .red-line, .flow-red, .red-fill { stroke: #FF3B30; stroke-width: 3; }
-      .teal-line, .flow-teal, .teal-fill { stroke: #58BDB7; stroke-width: 3; }
+      .red-line, .flow-red { stroke: #CD6171; }
+      .teal-line, .flow-teal { stroke: #0195A1; }
+      .blue-line, .flow-blue, .accent-line, .flow-accent,
+      .radiation { stroke: #2171B5; }
 
-      .blue-dot, .red-dot, .teal-dot { stroke: #252A2E; stroke-width: 2; }
-      .blue-dot { fill: #7CB7DD; }
-      .red-dot { fill: #F87569; }
-      .teal-dot { fill: #9AD4D0; }
-      .blue-fill, .accent-fill, .fluid-fill { fill: #E1F0FA; }
-      .red-fill { fill: #FDE6E3; }
-      .teal-fill { fill: #E0F3F2; }
-      .fluid-fill { stroke: #626D73; stroke-width: 2; }
+      .red-dot { fill: #CD6171; stroke: none; }
+      .teal-dot { fill: #0195A1; stroke: none; }
+      .blue-dot { fill: #2171B5; stroke: none; }
+      .red-fill { fill: #F8E7EA; stroke: none; }
+      .teal-fill { fill: #D9EFF1; stroke: none; }
+      .blue-fill, .accent-fill, .fluid-fill { fill: #DEEAF4; stroke: none; }
+
+      .outline, .neutral-fill, .part-fill, .facet-top, .facet-front, .facet-side,
+      .frame, .frame-strong, .boundary { stroke: #404040; stroke-linejoin: round; }
+      .frame-black { stroke: #000000; }
+
+      /* At 1600 CSS px (1200 pt), 1 pt = 4/3 units and 0.5 pt = 2/3 units.
+         Recalculate these widths for the final placement if scaled. */
+      .outline, .neutral-fill, .part-fill, .facet-top, .facet-front, .facet-side,
+      .flow, .flow-blue, .flow-red, .flow-teal, .flow-accent, .radiation,
+      .blue-line, .red-line, .teal-line, .accent-line { stroke-width: 1.333333; }
+      .secondary-line, .leader, .flow-secondary, .baseline,
+      .frame, .frame-black, .boundary { stroke-width: 0.666667; }
+      .frame-strong { stroke-width: 1.333333; }
 
       .flow { marker-end: url(#arrow-ink); }
       .flow-secondary { marker-end: url(#arrow-secondary); }
@@ -65,19 +71,19 @@
     </style>
 
     <marker id="arrow-ink" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#252A2E"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#404040"/>
     </marker>
     <marker id="arrow-secondary" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
       <path d="M 0 0 L 10 5 L 0 10 Z" fill="#626D73"/>
     </marker>
     <marker id="arrow-accent" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#3498DB"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#2171B5"/>
     </marker>
     <marker id="arrow-red" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#FF3B30"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#CD6171"/>
     </marker>
     <marker id="arrow-teal" markerWidth="12" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="strokeWidth">
-      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#58BDB7"/>
+      <path d="M 0 0 L 10 5 L 0 10 Z" fill="#0195A1"/>
     </marker>
 
     <pattern id="hatch-diagonal" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
@@ -117,11 +123,11 @@
     </symbol>
 
     <symbol id="primitive-electrode" viewBox="0 0 80 260">
-      <rect x="12" y="4" width="56" height="252" fill="url(#hatch-diagonal)" stroke="#252A2E" stroke-width="2.5"/>
+      <rect x="12" y="4" width="56" height="252" fill="url(#hatch-diagonal)" class="frame-strong"/>
     </symbol>
 
     <symbol id="primitive-membrane" viewBox="0 0 64 260">
-      <rect x="12" y="4" width="40" height="252" fill="url(#hatch-cross)" stroke="#626D73" stroke-width="2"/>
+      <rect x="12" y="4" width="40" height="252" fill="url(#hatch-cross)" class="frame"/>
     </symbol>
   </defs>
 
@@ -129,8 +135,9 @@
 
   <!--
     Draw one mechanism in the group below. Start with neutral-fill and part-fill
-    for the body, then highlight one active feature with blue-line, blue-dot
-    or blue-fill. Add red and teal only for additional requested distinctions.
+    for the body. Highlight a feature with rose (red), teal or blue.
+    Leave accent fills frameless or add frame (0.5 pt) or frame-strong (1 pt).
+    Add frame-black to either class for black instead of dark gray.
     Omit labels and arrows unless essential or requested. Keep text outside
     translucent groups. Remove unused definitions and this comment.
   -->

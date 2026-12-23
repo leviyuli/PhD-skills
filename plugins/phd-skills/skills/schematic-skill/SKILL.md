@@ -30,8 +30,9 @@ Preserve supplied scientific meaning. Do not invent components, causal claims, m
 - Default to one focused illustration with essential forms, generous whitespace, no visible text, and no arrows. Use arrangement, contact, shape, or a change of state to carry the meaning.
 - Add a short label or directional mark only when essential or explicitly requested. All visible text must be opaque black (`#000000`), including annotations and panel letters. Keep explanation outside the image.
 - Simplify an overloaded concept by narrowing its focus. Create figure series, panel grids, or overview/detail expansions only when requested.
-- Default to minimalist 2D technical line art on white. Use thin dark outlines, flat cool-gray components and a small accent at the point of interest. Use restrained depth only when spatial understanding requires it.
-- Read the [style guide](references/scientific-style-guide.md) and start from the [SVG template](assets/schematic-template.svg). Use blue first, then red and teal for additional distinctions. Use stronger strokes, lighter dots and pale area fills. Replace accessibility placeholders and remove unused content.
+- Default to minimalist 2D technical line art on white with flat gray components. Leave frames off where the shapes are clear. For object outlines, panel borders and inset frames, use **0.5 pt or 1 pt** in black or dark gray at final size. Use restrained depth only when spatial understanding requires it.
+- Highlight the focal feature with rose `#CD6171`, teal `#0195A1` or blue `#2171B5`. For additional distinctions, try steps from those gradients first, then grayscale, then the 15-color fallback palette only if needed.
+- Read the [style guide](references/scientific-style-guide.md) and start from the [SVG template](assets/schematic-template.svg). Replace accessibility placeholders and remove unused content.
 - Consult the [example analysis](references/example-analysis.md) for example matching or provenance. For a direct comparison, use the examples PDF supplied with the request. Example density does not set the new drawing's scope.
 
 ### Check and deliver
